@@ -7,6 +7,7 @@
     'depends': ['hr', 'base', 'hr_attendance', 'employee'],
     'data': [
         "security/attendance_device_groups.xml",
+        "security/attendance_manager_rules.xml",
         "security/ir.model.access.csv",
         "data/attendance_status_data.xml",
         "views/attendance_device_views.xml",

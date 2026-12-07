@@ -3,20 +3,33 @@
 
     <!-- Application category shown in Settings > Users -->
     <record id="module_category_attendance_devices" model="ir.module.category">
-        <field name="name">Attendance Devices</field>
+        <field name="name">Présences et pointeuses</field>
         <field name="sequence">20</field>
+    </record>
+
+    <!-- Manager: sees the attendances of every employee under him in the
+         org chart (direct and indirect reports, via the employee "Manager"
+         field), plus his own. Read-only on those records; see
+         security/attendance_manager_rules.xml. Implies the Odoo attendance
+         Officer group so the Présences menus are reachable. -->
+    <record id="group_attendance_device_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_attendance_devices"/>
+        <field name="implied_ids" eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"/>
+        <field name="comment">Voit les présences de toute son équipe (subordonnés directs et indirects selon le champ Manager de l'employé), en lecture seule.</field>
     </record>
 
     <!-- HR: can open Devices and edit shift/absence settings,
          but NOT the connection fields (they stay read-only). -->
     <record id="group_attendance_device_hr" model="res.groups">
-        <field name="name">HR</field>
+        <field name="name">RH</field>
         <field name="category_id" ref="module_category_attendance_devices"/>
+        <field name="implied_ids" eval="[(4, ref('group_attendance_device_manager'))]"/>
     </record>
 
     <!-- Administrator: full edit on every device field, incl. connection. -->
     <record id="group_attendance_device_admin" model="res.groups">
-        <field name="name">Administrator</field>
+        <field name="name">Administrateur</field>
         <field name="category_id" ref="module_category_attendance_devices"/>
         <field name="implied_ids" eval="[(4, ref('group_attendance_device_hr'))]"/>
     </record>
