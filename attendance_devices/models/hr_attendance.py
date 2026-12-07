@@ -62,6 +62,10 @@ class HrAttendance(models.Model):
             att.check_in_display  = fmt(att.check_in) if att.check_in else ''
             att.check_out_display = fmt(att.check_out) if att.check_out else ''
 
+    # Native related field, stored here so the Aperçu side panel can count
+    # and group attendances by Odoo department.
+    department_id = fields.Many2one(store=True, index=True)
+
     department_type = fields.Selection(
         related='employee_id.department_type',
         string='Type de département',

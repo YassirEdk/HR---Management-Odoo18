@@ -202,6 +202,43 @@
                     string="Statut"
                     name="group_status"
                     context="{'group_by': 'status_ids'}"/>
+                <separator/>
+                <!-- Period grouping. Odoo only accepts one field per group_by
+                     filter: click Mois, then Semaine, then Jour to nest them. -->
+                <filter
+                    string="Mois"
+                    name="group_month"
+                    context="{'group_by': 'check_in:month'}"/>
+                <filter
+                    string="Semaine"
+                    name="group_week"
+                    context="{'group_by': 'check_in:week'}"/>
+                <filter
+                    string="Jour"
+                    name="group_day"
+                    context="{'group_by': 'check_in:day'}"/>
+            </xpath>
+
+            <!-- Searchable field: type a department type (department_id is already native) -->
+            <xpath expr="//filter[@name='myteam']" position="before">
+                <field name="department_type" string="Type de département"/>
+            </xpath>
+
+            <!-- Left side panel: click a department type and/or a department -->
+            <xpath expr="//search" position="inside">
+                <searchpanel>
+                    <field name="department_type"
+                           string="Type de département"
+                           icon="fa-sitemap"
+                           select="one"
+                           enable_counters="1"/>
+                    <field name="department_id"
+                           string="Département"
+                           icon="fa-users"
+                           select="one"
+                           hierarchize="1"
+                           enable_counters="1"/>
+                </searchpanel>
             </xpath>
 
         </field>
