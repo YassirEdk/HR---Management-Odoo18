@@ -7,6 +7,20 @@
         <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
         <field name="arch" type="xml">
 
+            <!-- Smart button "Pointages bruts": in Odoo 18 the button box is
+                 rendered in the middle of the control panel. -->
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_punches"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-history"
+                            groups="attendance_devices.group_attendance_device_hr,attendance_devices.group_attendance_device_admin,employee.group_employee_hr,base.group_system">
+                        <field name="punch_count" widget="statinfo" string="Pointages bruts"/>
+                    </button>
+                </div>
+            </xpath>
+
             <!-- Times are read-only until editing is allowed: admins always,
                  the HR role only after ticking Résolut (see can_edit_times). -->
             <xpath expr="//field[@name='check_in']" position="before">
@@ -19,7 +33,7 @@
             </xpath>
             <xpath expr="//field[@name='check_in']" position="after">
                 <field name="check_in"
-                       string="Check In"
+                       string="Arrivée"
                        widget="datetime"
                        invisible="not is_absent"
                        readonly="not can_edit_times"/>
@@ -31,15 +45,15 @@
             <!-- Add Break fields after check_out -->
             <xpath expr="//field[@name='check_out']" position="after">
                 <field name="break_start"
-                       string="Break Start"
+                       string="Début de pause"
                        widget="datetime"
                        readonly="1"/>
                 <field name="break_end"
-                       string="Break End"
+                       string="Fin de pause"
                        widget="datetime"
                        readonly="1"/>
                 <field name="break_duration"
-                       string="Break Duration (h)"
+                       string="Durée de pause (h)"
                        widget="float_time"
                        readonly="1"/>
             </xpath>
@@ -51,11 +65,11 @@
 
             <xpath expr="//field[@name='worked_hours']" position="after">
                 <field name="net_worked_hours"
-                       string="Net Worked Hours"
+                       string="Heures nettes travaillées"
                        widget="float_time"
                        readonly="1"/>
                 <field name="status_badge_ids"
-                       string="Statuses"
+                       string="Statuts"
                        widget="many2many_tags"
                        options="{'color_field': 'color'}"
                        readonly="1"/>

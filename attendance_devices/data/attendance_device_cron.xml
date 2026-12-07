@@ -8,7 +8,7 @@
           floods the network at scale — 10 min is a safe balance.)
     ══════════════════════════════════════════════════════════ -->
     <record id="cron_sync_all_devices" model="ir.cron">
-        <field name="name">Attendance: Sync All Devices</field>
+        <field name="name">Présences : synchroniser toutes les pointeuses</field>
         <field name="model_id" ref="attendance_devices.model_attendance_device"/>
         <field name="state">code</field>
         <field name="code">model.cron_sync_devices()</field>
@@ -27,7 +27,7 @@
          the method stays available for a manual run if ever needed.
     ══════════════════════════════════════════════════════════ -->
     <record id="cron_generate_absences" model="ir.cron">
-        <field name="name">Attendance: Generate Absences</field>
+        <field name="name">Présences : générer les absences</field>
         <field name="model_id" ref="attendance_devices.model_attendance_device"/>
         <field name="state">code</field>
         <field name="code">model.cron_generate_absences()</field>
@@ -41,7 +41,7 @@
          CRON 1c: Close open absent / time-off records at shift end (hourly)
     ══════════════════════════════════════════════════════════ -->
     <record id="cron_close_absent_records" model="ir.cron">
-        <field name="name">Attendance: Close Absent Records</field>
+        <field name="name">Présences : clôturer les absences</field>
         <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
         <field name="state">code</field>
         <field name="code">model.cron_close_absent_records()</field>
@@ -58,7 +58,7 @@
          records so they appear as soon as the grace elapses.
     ══════════════════════════════════════════════════════════ -->
     <record id="cron_refresh_statuses" model="ir.cron">
-        <field name="name">Attendance: Refresh Statuses</field>
+        <field name="name">Présences : actualiser les statuts</field>
         <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
         <field name="state">code</field>
         <field name="code">model.cron_refresh_statuses()</field>

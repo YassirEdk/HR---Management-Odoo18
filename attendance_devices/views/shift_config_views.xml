@@ -9,21 +9,21 @@
         <field name="model">attendance.shift.config</field>
         <field name="arch" type="xml">
             <list
-                string="Shift Configurations"
+                string="Configuration des horaires"
                 decoration-info="department_type == 'siege'"
                 decoration-success="department_type == 'agence'"
                 decoration-warning="department_type == 'warehouse'">
 
                 <field name="department_type" optional="show" required="1"/>
-                <field name="shift_name" string="Shift"/>
-                <field name="start_time"      string="Start"       widget="float_time"/>
-                <field name="end_time"        string="End"         widget="float_time"/>
-                <field name="break_start"     string="Break Start" widget="float_time"/>
-                <field name="break_end"       string="Break End"   widget="float_time"/>
-                <field name="break_duration"  string="Break (h)"   widget="float_time" readonly="1" optional="show"/>
-                <field name="worked_hours"    string="Net Hours"   widget="float_time" readonly="1" optional="show"/>
-                <field name="late_tolerance_minutes" string="Late Tolerance (min)" optional="show"/>
-                <field name="max_extra_hours"         string="Max Extra (h)"       optional="show"/>
+                <field name="shift_name" string="Horaire"/>
+                <field name="start_time"      string="Début"       widget="float_time"/>
+                <field name="end_time"        string="Fin"         widget="float_time"/>
+                <field name="break_start"     string="Début de pause" widget="float_time"/>
+                <field name="break_end"       string="Fin de pause"   widget="float_time"/>
+                <field name="break_duration"  string="Pause (h)"   widget="float_time" readonly="1" optional="show"/>
+                <field name="worked_hours"    string="Heures nettes"   widget="float_time" readonly="1" optional="show"/>
+                <field name="late_tolerance_minutes" string="Tolérance de retard (min)" optional="show"/>
+                <field name="max_extra_hours"         string="Heures sup. max (h)"       optional="show"/>
 
             </list>
         </field>
@@ -37,31 +37,31 @@
         <field name="name">attendance.shift.config.form</field>
         <field name="model">attendance.shift.config</field>
         <field name="arch" type="xml">
-            <form string="Shift Configuration">
+            <form string="Horaire">
                 <sheet>
                     <div class="oe_title">
-                        <label for="shift_name" string="Shift Name"/>
+                        <label for="shift_name" string="Nom de l'horaire"/>
                         <h1>
-                            <field name="shift_name" placeholder="e.g. Standard, Night…"/>
+                            <field name="shift_name" placeholder="ex. Standard, Nuit…"/>
                         </h1>
                     </div>
 
                     <group>
-                        <group string="Identity">
+                        <group string="Identification">
                             <field name="department_type" required="1"/>
                         </group>
                     </group>
 
-                    <group string="Hours">
+                    <group string="Heures">
                         <group>
-                            <field name="start_time"  widget="float_time" string="Start"/>
-                            <field name="end_time"    widget="float_time" string="End"/>
-                            <field name="late_tolerance_minutes" string="Late Tolerance (min)"/>
-                            <field name="max_extra_hours"        string="Max Extra Hours (h)"/>
+                            <field name="start_time"  widget="float_time" string="Début"/>
+                            <field name="end_time"    widget="float_time" string="Fin"/>
+                            <field name="late_tolerance_minutes" string="Tolérance de retard (min)"/>
+                            <field name="max_extra_hours"        string="Heures sup. max (h)"/>
                         </group>
                         <group>
-                            <field name="break_start" widget="float_time" string="Break Start"/>
-                            <field name="break_end"   widget="float_time" string="Break End"/>
+                            <field name="break_start" widget="float_time" string="Début de pause"/>
+                            <field name="break_end"   widget="float_time" string="Fin de pause"/>
                         </group>
                     </group>
 
@@ -75,11 +75,11 @@
 
                     <group string="Statut — seuils (heures)">
                         <field name="absence_morning_delay"      widget="float_time" string="Absence matinale après (h)"/>
-                        <field name="absence_afternoon_grace"    widget="float_time" string="Absence après-midi grâce (h)"/>
+                        <field name="absence_afternoon_grace"    widget="float_time" string="Délai absence après-midi (h)"/>
                         <field name="break_max_duration"          widget="float_time" string="Durée max de pause (h)"/>
                     </group>
 
-                    <group string="Summary (computed)">
+                    <group string="Résumé (calculé)">
                         <field name="break_duration" widget="float_time" readonly="1"/>
                         <field name="worked_hours"   widget="float_time" readonly="1"/>
                     </group>
@@ -96,7 +96,7 @@
         <field name="name">attendance.shift.config.search</field>
         <field name="model">attendance.shift.config</field>
         <field name="arch" type="xml">
-            <search string="Shift Configurations">
+            <search string="Configuration des horaires">
                 <field name="shift_name"/>
                 <field name="department_type"/>
 
@@ -109,13 +109,13 @@
                     name="filter_agence"
                     domain="[('department_type','=','agence')]"/>
                 <filter
-                    string="Warehouse"
+                    string="Entrepôt"
                     name="filter_warehouse"
                     domain="[('department_type','=','warehouse')]"/>
 
-                <group expand="1" string="Group By">
+                <group expand="1" string="Regrouper par">
                     <filter
-                        string="Department Type"
+                        string="Type de département"
                         name="group_dept"
                         context="{'group_by': 'department_type'}"/>
                 </group>
@@ -128,17 +128,17 @@
          ACTION
     ══════════════════════════════════════════════════════════ -->
     <record id="action_attendance_shift_config" model="ir.actions.act_window">
-        <field name="name">Shift Configurations</field>
+        <field name="name">Configuration des horaires</field>
         <field name="res_model">attendance.shift.config</field>
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_group_dept': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Create your first shift configuration
+                Créez votre premier horaire
             </p>
             <p>
-                Define working hours, break windows and net hours
-                for each department type and shift.
+                Définissez les heures de travail, les plages de pause et les heures nettes
+                de chaque type de département et de chaque horaire.
             </p>
         </field>
     </record>
@@ -149,7 +149,7 @@
     ══════════════════════════════════════════════════════════ -->
     <menuitem
         id="menu_attendance_shift_config"
-        name="Shift Configurations"
+        name="Configuration des horaires"
         parent="hr_attendance.menu_hr_attendance_root"
         action="action_attendance_shift_config"
         sequence="30"
@@ -172,7 +172,7 @@
                 <field name="department_shift_count" invisible="1"/>
                 <field
                     name="shift_config_id"
-                    string="Shift"
+                    string="Horaire"
                     domain="[('department_type', '=', department_type)]"
                     options="{'no_create': True, 'no_open': True}"
                     invisible="department_shift_count &lt; 2 or department_type == 'warehouse'"

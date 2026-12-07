@@ -92,7 +92,7 @@
                                 <span class="o_stat_value text-muted">
                                     <field name="total_autres" readonly="1" nolabel="1"/>
                                 </span>
-                                <br/><span class="o_stat_text">Missing Checkout</span>
+                                <br/><span class="o_stat_text">Départ manquant</span>
                             </div>
                         </button>
 
@@ -193,7 +193,7 @@
                                 <span class="o_stat_value text-muted">
                                     <field name="siege_autres" readonly="1" nolabel="1"/>
                                 </span>
-                                <br/><span class="o_stat_text">Missing Checkout</span>
+                                <br/><span class="o_stat_text">Départ manquant</span>
                             </div>
                         </button>
 
@@ -297,7 +297,7 @@
                                 <span class="o_stat_value text-muted">
                                     <field name="agence_autres" readonly="1" nolabel="1"/>
                                 </span>
-                                <br/><span class="o_stat_text">Missing Checkout</span>
+                                <br/><span class="o_stat_text">Départ manquant</span>
                             </div>
                         </button>
 
@@ -401,7 +401,7 @@
                                 <span class="o_stat_value text-muted">
                                     <field name="warehouse_autres" readonly="1" nolabel="1"/>
                                 </span>
-                                <br/><span class="o_stat_text">Missing Checkout</span>
+                                <br/><span class="o_stat_text">Départ manquant</span>
                             </div>
                         </button>
 
@@ -505,7 +505,7 @@
                                 <span class="o_stat_value text-muted">
                                     <field name="aeroport_autres" readonly="1" nolabel="1"/>
                                 </span>
-                                <br/><span class="o_stat_text">Missing Checkout</span>
+                                <br/><span class="o_stat_text">Départ manquant</span>
                             </div>
                         </button>
 

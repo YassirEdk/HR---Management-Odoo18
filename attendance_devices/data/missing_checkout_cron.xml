@@ -6,7 +6,7 @@
          CRON 2: Auto-close missing checkouts (runs at midnight)
     ══════════════════════════════════════════════════════════ -->
     <record id="cron_close_missing_checkout" model="ir.cron">
-        <field name="name">Attendance: Close Missing Checkouts</field>
+        <field name="name">Présences : clôturer les départs manquants</field>
         <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
         <field name="state">code</field>
         <field name="code">model.cron_close_missing_checkout()</field>

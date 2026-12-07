@@ -3,7 +3,7 @@ from odoo import models, fields, api
 
 class AttendanceDateFilterWizard(models.TransientModel):
     _name        = 'attendance.date.filter.wizard'
-    _description = 'Filter Attendance by Date'
+    _description = 'Filtrer les présences par date'
 
     date = fields.Date(
         string='Date',
@@ -16,7 +16,7 @@ class AttendanceDateFilterWizard(models.TransientModel):
         date_str = self.date.strftime('%Y-%m-%d')
         return {
             'type':           'ir.actions.act_window',
-            'name':           f'Attendances — {date_str}',
+            'name':           f'Présences — {date_str}',
             'res_model':      'hr.attendance',
             'view_mode':      'list,form',
             'search_view_id': [self.env.ref('hr_attendance.hr_attendance_view_filter').id, 'search'],

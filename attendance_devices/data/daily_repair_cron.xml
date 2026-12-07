@@ -8,7 +8,7 @@
          real checkout is restored before anything is marked missing.
     ══════════════════════════════════════════════════════════ -->
     <record id="cron_daily_repair" model="ir.cron">
-        <field name="name">Attendance: Nightly Repair (re-import + recalcul)</field>
+        <field name="name">Présences : réparation nocturne (réimport + recalcul)</field>
         <field name="model_id" ref="attendance_devices.model_attendance_device"/>
         <field name="state">code</field>
         <field name="code">model.cron_daily_repair()</field>

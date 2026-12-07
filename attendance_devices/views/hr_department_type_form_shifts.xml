@@ -9,22 +9,22 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
                 <notebook>
-                    <page string="Shifts">
+                    <page string="Horaires">
                         <field name="shift_ids">
                             <list editable="bottom">
-                                <field name="shift_name"  string="Shift Name"/>
-                                <field name="start_time"  string="Start"       widget="float_time"/>
-                                <field name="end_time"    string="End"         widget="float_time"/>
-                                <field name="break_start" string="Break Start" widget="float_time"/>
-                                <field name="break_end"   string="Break End"   widget="float_time"/>
-                                <field name="late_tolerance_minutes" string="Late Tol (min)"/>
-                                <field name="max_extra_hours"        string="Max Extra (h)"/>
+                                <field name="shift_name"  string="Nom de l'horaire"/>
+                                <field name="start_time"  string="Début"       widget="float_time"/>
+                                <field name="end_time"    string="Fin"         widget="float_time"/>
+                                <field name="break_start" string="Début de pause" widget="float_time"/>
+                                <field name="break_end"   string="Fin de pause"   widget="float_time"/>
+                                <field name="late_tolerance_minutes" string="Tolérance retard (min)"/>
+                                <field name="max_extra_hours"        string="Heures sup. max (h)"/>
                                 <field name="department_type" column_invisible="1"/>
                             </list>
                         </field>
                         <p class="text-muted oe_grey">
-                            Up to 5 shifts per department type. Each shift needs
-                            a name and its timing.
+                            Jusqu'à 5 horaires par type de département. Chaque horaire
+                            doit avoir un nom et ses heures.
                         </p>
                     </page>
                 </notebook>

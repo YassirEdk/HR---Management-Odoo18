@@ -6,16 +6,16 @@ class HrEmployeeAttendanceExt(models.Model):
 
     shift_config_id = fields.Many2one(
         comodel_name='attendance.shift.config',
-        string='Applied Shift',
+        string='Horaire appliqué',
         ondelete='set null',
-        help='Automatically assigned based on department type and shift.',
+        help='Attribué automatiquement selon le type de département et l’équipe.',
     )
 
     department_shift_count = fields.Integer(
-        string='Available Shifts',
+        string='Horaires disponibles',
         compute='_compute_department_shift_count',
-        help="How many shifts are configured for this employee's department "
-             "type. The shift picker is shown only when there is more than one.",
+        help="Nombre d'horaires configurés pour le type de département de l'employé. "
+             "Le choix de l'horaire n'est affiché que s'il y en a plusieurs.",
     )
 
     @api.depends('department_type')

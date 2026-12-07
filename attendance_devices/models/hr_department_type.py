@@ -11,10 +11,10 @@ class HrDepartmentType(models.Model):
     shift_ids = fields.One2many(
         'attendance.shift.config',
         'department_type_id',
-        string='Shifts',
+        string='Horaires',
     )
     shift_count = fields.Integer(
-        string='Shifts', compute='_compute_shift_count',
+        string='Horaires', compute='_compute_shift_count',
     )
 
     @api.depends('shift_ids')
@@ -27,7 +27,7 @@ class HrDepartmentType(models.Model):
         for rec in self:
             if len(rec.shift_ids) > MAX_SHIFTS:
                 raise ValidationError(_(
-                    "A department type can have at most %(max)s shifts "
-                    "(\"%(name)s\" has %(n)s).",
+                    "Un type de département peut avoir au plus %(max)s horaires "
+                    "(« %(name)s » en a %(n)s).",
                     max=MAX_SHIFTS, name=rec.name, n=len(rec.shift_ids),
                 ))

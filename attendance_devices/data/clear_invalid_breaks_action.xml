@@ -3,7 +3,7 @@
 
     <!-- Server action: clear phantom breaks on records with no real session -->
     <record id="action_clear_invalid_breaks" model="ir.actions.server">
-        <field name="name">Clear Invalid Breaks</field>
+        <field name="name">Effacer les pauses invalides</field>
         <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
         <field name="state">code</field>
         <field name="code">

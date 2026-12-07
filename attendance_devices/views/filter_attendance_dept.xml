@@ -18,15 +18,15 @@
                 <field name="is_absent" column_invisible="1"/>
                 <field
                     name="net_worked_hours"
-                    string="Net Worked (h)"
+                    string="Heures nettes (h)"
                     widget="float_time"/>
                 <field
                     name="break_duration"
-                    string="Break (h)"
+                    string="Pause (h)"
                     widget="float_time"/>
                 <field
                     name="status_badge_ids"
-                    string="Status"
+                    string="Statut"
                     widget="many2many_tags"
                     options="{'color_field': 'color'}"/>
                 <field name="status_ids" column_invisible="1"/>
@@ -36,10 +36,10 @@
             <!-- Show dash for absent rows: hide native datetime columns,
                  render the display labels in their place -->
             <xpath expr="//field[@name='check_in']" position="after">
-                <field name="check_in_display" string="Check In"/>
+                <field name="check_in_display" string="Arrivée"/>
             </xpath>
             <xpath expr="//field[@name='check_out']" position="after">
-                <field name="check_out_display" string="Check Out"/>
+                <field name="check_out_display" string="Départ"/>
             </xpath>
             <xpath expr="//field[@name='check_in']" position="attributes">
                 <attribute name="column_invisible">1</attribute>
@@ -79,28 +79,28 @@
 
                 <!-- Quick date filters -->
                 <filter
-                    string="Today"
+                    string="Aujourd'hui"
                     name="today"
                     domain="[
                         ('check_in', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')),
                         ('check_in', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))
                     ]"/>
                 <filter
-                    string="Yesterday"
+                    string="Hier"
                     name="yesterday"
                     domain="[
                         ('check_in', '&gt;=', (context_today() - relativedelta(days=1)).strftime('%Y-%m-%d 00:00:00')),
                         ('check_in', '&lt;=', (context_today() - relativedelta(days=1)).strftime('%Y-%m-%d 23:59:59'))
                     ]"/>
                 <filter
-                    string="This Week"
+                    string="Cette semaine"
                     name="this_week"
                     domain="[
                         ('check_in', '&gt;=', (context_today() - relativedelta(days=context_today().weekday())).strftime('%Y-%m-%d 00:00:00')),
                         ('check_in', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))
                     ]"/>
                 <filter
-                    string="This Month"
+                    string="Ce mois-ci"
                     name="this_month"
                     domain="[
                         ('check_in', '&gt;=', context_today().strftime('%Y-%m-01 00:00:00')),
@@ -122,7 +122,7 @@
                     name="filter_agence"
                     domain="[('department_type', '=', 'agence')]"/>
                 <filter
-                    string="Warehouse"
+                    string="Entrepôt"
                     name="filter_warehouse"
                     domain="[('department_type', '=', 'warehouse')]"/>
                 <filter
@@ -130,11 +130,11 @@
                     name="filter_aeroport"
                     domain="[('department_type', '=', 'aeroport')]"/>
                 <filter
-                    string="Warehouse Day"
+                    string="Entrepôt jour"
                     name="filter_warehouse_day"
                     domain="[('department_type', '=', 'warehouse'), ('shift_type', '=', 'day')]"/>
                 <filter
-                    string="Warehouse Night"
+                    string="Entrepôt nuit"
                     name="filter_warehouse_night"
                     domain="[('department_type', '=', 'warehouse'), ('shift_type', '=', 'night')]"/>
                 <separator/>
@@ -167,7 +167,7 @@
                     name="filter_timeoff"
                     domain="[('status_bucket_ids.code', '=', 'timeoff')]"/>
                 <filter
-                    string="Missing Checkout"
+                    string="Départ manquant"
                     name="filter_autres"
                     domain="[('status_bucket_ids.code', '=', 'missing_checkout')]"/>
                 <filter
@@ -183,23 +183,23 @@
             <!-- Group By additions AFTER existing departement group -->
             <xpath expr="//filter[@name='departement']" position="after">
                 <filter
-                    string="Department / Shift"
+                    string="Département / Horaire"
                     name="group_dept_shift"
                     context="{'group_by': 'department_shift'}"/>
                 <filter
-                    string="Department Type"
+                    string="Type de département"
                     name="group_dept_type"
                     context="{'group_by': 'department_type'}"/>
                 <filter
-                    string="Shift"
+                    string="Horaire"
                     name="group_shift_config"
                     context="{'group_by': 'shift_config_id'}"/>
                 <filter
-                    string="Shift (Warehouse Day/Night)"
+                    string="Équipe (Entrepôt jour/nuit)"
                     name="group_shift_type"
                     context="{'group_by': 'shift_type'}"/>
                 <filter
-                    string="Status"
+                    string="Statut"
                     name="group_status"
                     context="{'group_by': 'status_ids'}"/>
             </xpath>

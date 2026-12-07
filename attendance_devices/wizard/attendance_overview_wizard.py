@@ -3,7 +3,7 @@ from odoo import models, fields, api
 
 class AttendanceOverview(models.TransientModel):
     _name        = 'attendance.overview.wizard'
-    _description = 'Attendance Overview'
+    _description = 'Aperçu des présences'
 
     # (field prefix, department_type) — 'total' is the global (all depts) section
     _SECTIONS = [
@@ -119,7 +119,7 @@ class AttendanceOverview(models.TransientModel):
             context['search_default_group_dept_type'] = 1
         return {
             'type':           'ir.actions.act_window',
-            'name':           f'Attendances — {date_str}',
+            'name':           f'Présences — {date_str}',
             'res_model':      'hr.attendance',
             'view_mode':      'list,form',
             'views':          [[False, 'list'], [False, 'form']],

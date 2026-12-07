@@ -12,7 +12,7 @@ class HrAttendance(models.Model):
     _inherit = 'hr.attendance'
 
     missing_checkout = fields.Boolean(
-        string='Missing Checkout',
+        string='Départ manquant',
         default=False,
     )
 
@@ -20,17 +20,17 @@ class HrAttendance(models.Model):
     is_absent = fields.Boolean(
         string='Absent',
         default=False,
-        help='True when auto-generated because the employee had no check-in that day.',
+        help="Coché quand l'enregistrement a été généré automatiquement car l'employé n'a pas pointé ce jour-là.",
     )
 
     # Display-only labels: show a dash for absent rows instead of the
     # placeholder shift-start/shift-end timestamps.
     check_in_display = fields.Char(
-        string='Check In',
+        string='Arrivée',
         compute='_compute_check_inout_display',
     )
     check_out_display = fields.Char(
-        string='Check Out',
+        string='Départ',
         compute='_compute_check_inout_display',
     )
 
@@ -64,7 +64,7 @@ class HrAttendance(models.Model):
 
     department_type = fields.Selection(
         related='employee_id.department_type',
-        string='Department Type',
+        string='Type de département',
         store=True,
     )
 
@@ -73,13 +73,13 @@ class HrAttendance(models.Model):
     shift_config_id = fields.Many2one(
         'attendance.shift.config',
         related='employee_id.shift_config_id',
-        string='Shift',
+        string='Horaire',
         store=True,
         index=True,
     )
 
     department_shift = fields.Char(
-        string='Department / Shift',
+        string='Département / Horaire',
         compute='_compute_department_shift',
         store=True,
     )
@@ -102,7 +102,7 @@ class HrAttendance(models.Model):
             if emp.shift_config_id:
                 shift = emp.shift_config_id.shift_name or ''
             elif emp.shift_type:
-                shift = emp.shift_type
+                shift = {'day': 'jour', 'night': 'nuit'}.get(emp.shift_type, emp.shift_type)
             # Only split by shift when the department actually has several
             if shift and counts[dept] > 1:
                 att.department_shift = f"{dept_label} {shift.capitalize()}"
@@ -110,8 +110,8 @@ class HrAttendance(models.Model):
                 att.department_shift = dept_label
 
     shift_type = fields.Selection(
-        selection=[('day', 'Day Shift'), ('night', 'Night Shift')],
-        string='Shift',
+        selection=[('day', 'Équipe de jour'), ('night', 'Équipe de nuit')],
+        string='Équipe',
         compute='_compute_shift_type',
         store=True,
         group_expand='_expand_shift_type',
@@ -217,10 +217,10 @@ class HrAttendance(models.Model):
                    END,
                    department_shift = CASE
                        WHEN e.department_type = 'warehouse' AND e.shift_type IS NOT NULL
-                           THEN 'Warehouse ' || initcap(e.shift_type)
+                           THEN 'Entrepôt ' || CASE e.shift_type WHEN 'day' THEN 'Jour' WHEN 'night' THEN 'Nuit' ELSE initcap(e.shift_type) END
                        WHEN e.department_type = 'siege'     THEN 'Siège'
                        WHEN e.department_type = 'agence'    THEN 'Agence'
-                       WHEN e.department_type = 'warehouse' THEN 'Warehouse'
+                       WHEN e.department_type = 'warehouse' THEN 'Entrepôt'
                        WHEN e.department_type = 'aeroport'  THEN 'Aéroport'
                        ELSE COALESCE(e.department_type, 'Other')
                    END
@@ -250,12 +250,12 @@ class HrAttendance(models.Model):
     is_anomalie = fields.Boolean(
         string='Anomalie',
         default=False,
-        help='Single punch near shift end reinterpreted as a checkout — no valid work session.',
+        help='Pointage unique proche de la fin du shift, interprété comme un départ : aucune session de travail valide.',
     )
     is_resolved = fields.Boolean(
         string='Résolut',
         default=False,
-        help='Manually mark an absence as resolved — adds the Résolut status.',
+        help='Marquer manuellement une absence comme résolue : ajoute le statut Résolut.',
     )
 
     # ── Traitement de la non-conformité (ISO 9001 §8.7.2 / §10.2) ────────────
@@ -352,23 +352,23 @@ class HrAttendance(models.Model):
                 })
         return super().write(vals)
     has_absence = fields.Boolean(
-        string='Has absence',
+        string='A une absence',
         compute='_compute_statuses',
         store=True,
-        help='True when the record carries any absence status (drives the Résolut checkbox).',
+        help='Coché quand l’enregistrement porte un statut d’absence (affiche la case Résolut).',
     )
     locked_status_codes = fields.Char(
-        string='Locked statuses',
+        string='Statuts verrouillés',
         copy=False,
-        help='Comma-separated accumulation of every status code this record has '
-             'ever earned. Statuses are additive and permanent: a later edit or '
-             'recompute can only add codes here, never remove one.',
+        help='Liste (séparée par des virgules) de tous les codes de statut obtenus '
+             'par cet enregistrement. Les statuts sont cumulatifs et définitifs : une '
+             'modification ou un recalcul ne peut qu’en ajouter, jamais en retirer.',
     )
     can_edit_times = fields.Boolean(
-        string='Can edit times',
+        string='Heures modifiables',
         compute='_compute_can_edit_times',
-        help='Drives whether check-in / check-out are editable. Administrators '
-             'always can; the HR role can only once the record is marked Résolut.',
+        help='Indique si l’arrivée et le départ sont modifiables. Les administrateurs '
+             'le peuvent toujours ; le rôle RH seulement une fois l’enregistrement marqué Résolut.',
     )
 
     @api.depends('is_resolved')
@@ -382,7 +382,7 @@ class HrAttendance(models.Model):
     status_ids = fields.Many2many(
         'attendance.status',
         'hr_attendance_status_rel', 'attendance_id', 'status_id',
-        string='Statuses',
+        string='Statuts',
         compute='_compute_statuses',
         store=True,
         # No group_expand: only statuses that actually have records show up as
@@ -395,14 +395,14 @@ class HrAttendance(models.Model):
     status_badge_ids = fields.Many2many(
         'attendance.status',
         'hr_attendance_status_badge_rel', 'attendance_id', 'status_id',
-        string='Statuses',
+        string='Statuts',
         compute='_compute_statuses',
         store=True,
     )
     status_bucket_ids = fields.Many2many(
         'attendance.status.bucket',
         'hr_attendance_status_bucket_rel', 'attendance_id', 'bucket_id',
-        string='Status',
+        string='Statut',
         compute='_compute_statuses',
         store=True,
         group_expand='_expand_status_buckets',
@@ -658,16 +658,16 @@ class HrAttendance(models.Model):
 
     # ── break_start, break_end, break_duration ───────────────────────────────
     # Plain stored fields set via raw SQL from ZK device gap analysis
-    break_start = fields.Datetime(string='Break Start')
-    break_end   = fields.Datetime(string='Break End')
-    break_duration = fields.Float(string='Break Duration (h)')
+    break_start = fields.Datetime(string='Début de pause')
+    break_end   = fields.Datetime(string='Fin de pause')
+    break_duration = fields.Float(string='Durée de pause (h)')
 
     # ── net_worked_hours — new field (span - break) ──────────────────────────
     # A NEW field separate from Odoo's native worked_hours.
     # Computed live from check_in, check_out, break_duration via ORM.
     # No raw SQL needed — ORM handles it automatically.
     net_worked_hours = fields.Float(
-        string='Net Worked Hours',
+        string='Heures nettes travaillées',
         compute='_compute_net_worked_hours',
         store=False,  # always live, never stale
     )
@@ -1052,3 +1052,49 @@ class HrAttendance(models.Model):
         if ids:
             self.recompute_statuses_for_ids(ids)
         _logger.info("[REFRESH-STATUS] Recomputed %s record(s).", len(ids))
+    # ── Pointages bruts (smart button on the form) ───────────────────────
+    punch_count = fields.Integer(
+        string='Pointages bruts',
+        compute='_compute_punch_count',
+    )
+
+    def _punch_domain(self):
+        """Raw punches of the employee on the local day(s) of this record:
+        from 00:00 of the check-in day to 23:59:59 of the check-out day
+        (or of the check-in day while the record is still open)."""
+        self.ensure_one()
+        if not self.employee_id or not self.check_in:
+            return [('id', '=', 0)]
+        TZ  = get_attendance_tz(self.env)
+        UTC = ZoneInfo("UTC")
+        first_day = self.check_in.replace(tzinfo=UTC).astimezone(TZ).date()
+        last_day  = (self.check_out or self.check_in).replace(tzinfo=UTC).astimezone(TZ).date()
+        start = datetime.combine(first_day, time(0, 0, 0), tzinfo=TZ).astimezone(UTC).replace(tzinfo=None)
+        end   = datetime.combine(last_day, time(23, 59, 59), tzinfo=TZ).astimezone(UTC).replace(tzinfo=None)
+        return [
+            ('employee_id', '=', self.employee_id.id),
+            ('timestamp', '>=', start),
+            ('timestamp', '<=', end),
+        ]
+
+    @api.depends('employee_id', 'check_in', 'check_out')
+    def _compute_punch_count(self):
+        Punch = self.env['attendance.device.punch']
+        if not Punch.has_access('read'):
+            self.punch_count = 0
+            return
+        for att in self:
+            att.punch_count = Punch.search_count(att._punch_domain())
+
+    def action_view_punches(self):
+        self.ensure_one()
+        action = self.env['ir.actions.act_window']._for_xml_id(
+            'attendance_devices.action_attendance_device_punch')
+        action.update({
+            'name': f'Pointages bruts — {self.employee_id.name}',
+            'domain': self._punch_domain(),
+            'context': {'create': False},
+            'view_mode': 'list',
+            'views': [(False, 'list')],
+        })
+        return action

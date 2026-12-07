@@ -184,20 +184,21 @@ def get_dept_shift(employee):
     dept  = employee.department_type or ''
     shift = employee.shift_type or ''
     if dept == 'warehouse' and shift:
-        return 'Warehouse ' + shift.capitalize()
+        labels = employee.env['hr.department.type'].get_label_map()
+        return f"{labels.get('warehouse', 'Entrepôt')} " + {'day': 'Jour', 'night': 'Nuit'}.get(shift, shift.capitalize())
     labels = employee.env['hr.department.type'].get_label_map()
     return labels.get(dept, dept or 'Other')
 
 
 class AttendanceDevice(models.Model):
     _name        = 'attendance.device'
-    _description = 'Attendance Device'
+    _description = 'Pointeuse'
 
-    name               = fields.Char(string='Device Name', required=True)
-    ip_address         = fields.Char(string='IP Address', required=True)
+    name               = fields.Char(string='Nom de la pointeuse', required=True)
+    ip_address         = fields.Char(string='Adresse IP', required=True)
     port               = fields.Integer(string='Port', default=4370)
-    location           = fields.Char(string='Location')
-    last_sync          = fields.Datetime(string='Last Sync', readonly=True)
+    location           = fields.Char(string='Emplacement')
+    last_sync          = fields.Datetime(string='Dernière synchronisation', readonly=True)
     timezone           = fields.Selection(
         _tz_get,
         string="Fuseau de l'horloge",
@@ -215,34 +216,34 @@ class AttendanceDevice(models.Model):
              "manqué lors d'une synchro précédente est ainsi rattrapé.",
     )
     night_shift_cutoff = fields.Float(
-        string='Night Shift Cutoff',
+        string='Heure de bascule (nuit)',
         default=6.0,
         help=(
-            'Timestamps earlier than this time of day are assigned to the PREVIOUS day.\n'
-            'Enter as 24h time, e.g. 02:00, 03:00, 23:00.\n'
-            'Example: cutoff=06:00 means 02:00 on Mar 4 is treated as Mar 3.\n'
-            'Set to 00:00 to disable.'
+            'Les pointages antérieurs à cette heure sont rattachés à la journée PRÉCÉDENTE.\n'
+            'Saisir au format 24 h, ex. 02:00, 03:00, 23:00.\n'
+            'Exemple : bascule à 06:00 → un pointage à 02:00 le 4 mars compte pour le 3 mars.\n'
+            'Mettre 00:00 pour désactiver.'
         )
     )
     absence_lookback_days = fields.Integer(
-        string='Absence Lookback (days)',
+        string='Période de contrôle des absences (jours)',
         default=7,
-        help='How many past days to scan for missing attendance when syncing. Today is always checked regardless of this value.',
+        help='Nombre de jours passés à contrôler pour les présences manquantes lors de la synchronisation. Aujourd’hui est toujours contrôlé, quelle que soit cette valeur.',
     )
     late_threshold_minutes = fields.Integer(
-        string='Absence Threshold (minutes)',
+        string='Seuil d’absence (minutes)',
         default=30,
-        help='How many minutes after work_start before an employee is marked absent. e.g. 30 = absent if no check-in by work_start + 30min.',
+        help='Minutes après le début du shift avant que l’employé soit marqué absent. ex. 30 = absent sans pointage à début + 30 min.',
     )
     department_type = fields.Selection(
         selection=lambda self: (
             self.env['hr.department.type'].get_selection()
-            + [('all', 'All Departments')]
+            + [('all', 'Tous les départements')]
         ),
-        string='Department',
+        string='Département',
         default='all',
         required=True,
-        help='Only sync employees from this department. Use "All" to sync everyone.',
+        help='Synchroniser uniquement les employés de ce département. Choisir « Tous » pour synchroniser tout le monde.',
     )
 
     # ─────────────────────────────────────────────────────────────
@@ -330,7 +331,7 @@ class AttendanceDevice(models.Model):
     # Technical flag used by the form view: only admins (Settings access) may
     # edit the connection fields. HR users edit only the absence/shift settings.
     is_device_admin = fields.Boolean(
-        string='Can Edit All Device Fields',
+        string='Peut modifier tous les champs',
         compute='_compute_is_device_admin',
     )
 
@@ -1682,7 +1683,7 @@ class AttendanceDevice(models.Model):
 
 class AttendanceDeviceSyncWizard(models.TransientModel):
     _name        = 'attendance.device.sync.wizard'
-    _description = 'Attendance Device Sync Wizard'
+    _description = 'Assistant de synchronisation des pointeuses'
 
     message = fields.Text(readonly=True)
     def _open_result_wizard(self, result):

@@ -33,7 +33,7 @@
         <field name="sequence">35</field>
     </record>
     <record id="bucket_missing_checkout" model="attendance.status.bucket">
-        <field name="name">Missing Checkout</field>
+        <field name="name">Départ manquant</field>
         <field name="code">missing_checkout</field>
         <field name="color">3</field>
         <field name="sequence">40</field>
@@ -102,7 +102,7 @@
         <field name="bucket_id" ref="bucket_timeoff"/>
     </record>
     <record id="status_missing_checkout" model="attendance.status">
-        <field name="name">Missing Checkout</field>
+        <field name="name">Départ manquant</field>
         <field name="code">missing_checkout</field>
         <field name="color">3</field>
         <field name="sequence">60</field>

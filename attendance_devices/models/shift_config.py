@@ -4,23 +4,23 @@ from odoo.exceptions import ValidationError
 
 class AttendanceShiftConfig(models.Model):
     _name        = 'attendance.shift.config'
-    _description = 'Attendance Shift Configuration'
+    _description = 'Configuration des horaires'
     _order       = 'department_type, shift_name'
     _rec_name    = 'shift_name'
 
     department_type_id = fields.Many2one(
         'hr.department.type',
-        string='Department',
+        string='Type de département',
         ondelete='cascade',
         index=True,
-        help='Relational link used to manage shifts from the department form.',
+        help='Lien utilisé pour gérer les horaires depuis la fiche du type de département.',
     )
     department_type = fields.Selection(
         selection=lambda self: self.env['hr.department.type'].get_selection(),
-        string='Department Type',
-        help='Stored technical code used by the attendance engine. Kept in '
-             'sync with Department. Auto-filled from Department when a shift is '
-             'added from the department form.',
+        string='Code du département',
+        help='Code technique utilisé par le moteur de présence. Synchronisé avec '
+             'le type de département, et rempli automatiquement quand un horaire '
+             'est ajouté depuis la fiche du département.',
     )
 
     @api.constrains('department_type', 'department_type_id')
@@ -28,7 +28,7 @@ class AttendanceShiftConfig(models.Model):
         for rec in self:
             if not rec.department_type and not rec.department_type_id:
                 raise ValidationError(
-                    "A shift must belong to a department type."
+                    "Un horaire doit appartenir à un type de département."
                 )
 
     # ── Keep department_type (code) and department_type_id (m2o) in sync ───────
@@ -74,86 +74,86 @@ class AttendanceShiftConfig(models.Model):
         )
 
     shift_name = fields.Char(
-        string='Shift',
+        string='Horaire',
         required=True,
-        help='e.g. "Morning", "Night", "Standard"',
+        help='ex. « Matin », « Nuit », « Standard »',
     )
 
     start_time = fields.Float(
-        string='Start',
+        string='Début',
         required=True,
         default=8.5,
         aggregator=None,
     )
     end_time = fields.Float(
-        string='End',
+        string='Fin',
         required=True,
         default=17.0,
         aggregator=None,
     )
     break_start = fields.Float(
-        string='Break Start',
+        string='Début de pause',
         default=12.0,
         aggregator=None,
     )
     break_end = fields.Float(
-        string='Break End',
+        string='Fin de pause',
         default=14.0,
         aggregator=None,
     )
 
     late_tolerance_minutes = fields.Integer(
-        string='Late Tolerance (min)',
+        string='Tolérance de retard (min)',
         default=30,
         aggregator=None,
-        help='Minutes after shift start before employee is marked Late. e.g. 30 = late after work_start + 30min.',
+        help='Minutes après le début du shift avant que l’employé soit marqué en Retard. ex. 30 = retard après début + 30 min.',
     )
     max_extra_hours = fields.Float(
-        string='Max Extra Hours',
+        string='Heures sup. max',
         default=2.0,
         aggregator=None,
-        help='Maximum hours after shift end before auto-closing open attendance. '
-             'e.g. 2.0 = close if no checkout by shift_end + 2h.',
+        help='Heures après la fin du shift avant la clôture automatique d’une présence ouverte. '
+             'ex. 2.0 = clôture sans départ à fin + 2 h.',
     )
 
     # ── Status timing thresholds (editable) ──────────────────────────────────
     absence_morning_delay = fields.Float(
-        string='Absence Matinale After (h)',
+        string='Absence matinale après (h)',
         default=2.5,
         aggregator=None,
-        help='Hours after shift start: a check-in later than this is Absence matinale. '
-             'e.g. 2.5 = after start + 2h30.',
+        help='Heures après le début du shift : une arrivée plus tardive est une Absence matinale. '
+             'ex. 2.5 = après début + 2h30.',
     )
     absence_afternoon_grace = fields.Float(
-        string='Absence Après-midi Grace (h)',
+        string='Délai absence après-midi (h)',
         default=2.0,
         aggregator=None,
-        help='If someone leaves and this many hours later the shift is still running, '
-             'it is Absence après-midi. e.g. 2.0 = 2h grace.',
+        help='Si l’employé part et que le shift dure encore ce nombre d’heures après, '
+             'c’est une Absence après-midi. ex. 2.0 = 2 h de délai.',
     )
     break_max_duration = fields.Float(
-        string='Break Max Duration (h)',
+        string='Durée max de pause (h)',
         default=1.25,
         aggregator=None,
-        help='Maximum allowed break length. If the break runs longer: the employee '
-             'is marked Absence après-midi when he never punches back, or Retard de '
-             'pause when he does. e.g. 1.25 = 1h15.',
+        help='Durée maximale de pause. Si la pause dépasse : l’employé est marqué '
+             'Absence après-midi s’il ne repointe pas, ou Retard de pause s’il '
+             'repointe. ex. 1.25 = 1h15.',
     )
 
     # ── Saturday schedule (optional) ──────────────────────────────────────────
     works_saturday = fields.Boolean(
-        string='Works Saturday',
+        string='Travaille le samedi',
         default=False,
-        help='Tick if this shift works on Saturdays. When set, Saturday uses the '
-             'start/end times below instead of the weekday ones.',
+        help='Cocher si cet horaire travaille le samedi. Le samedi utilise alors les '
+             'heures de début/fin ci-dessous au lieu de celles de la semaine.',
     )
     saturday_start_time = fields.Float(
-        string='Saturday Start',
+        string='Début samedi',
         default=8.5,
         aggregator=None,
     )
     saturday_end_time = fields.Float(
-        string='Saturday End',
+        string='Fin samedi',
         default=13.0,
         aggregator=None,
     )
@@ -167,13 +167,13 @@ class AttendanceShiftConfig(models.Model):
         return self.start_time, self.end_time
 
     # ── Clock display fields ─────────────────────────────────────────────────
-    start_time_display  = fields.Char(string='Start (clock)',        compute='_compute_display_times', store=False)
-    end_time_display    = fields.Char(string='End (clock)',          compute='_compute_display_times', store=False)
-    break_start_display = fields.Char(string='Break Start (clock)',  compute='_compute_display_times', store=False)
-    break_end_display   = fields.Char(string='Break End (clock)',    compute='_compute_display_times', store=False)
+    start_time_display  = fields.Char(string='Début (heure)',       compute='_compute_display_times', store=False)
+    end_time_display    = fields.Char(string='Fin (heure)',          compute='_compute_display_times', store=False)
+    break_start_display = fields.Char(string='Début pause (heure)',  compute='_compute_display_times', store=False)
+    break_end_display   = fields.Char(string='Fin pause (heure)',    compute='_compute_display_times', store=False)
 
-    break_duration = fields.Float(string='Break (h)', compute='_compute_break_duration', aggregator=None)
-    worked_hours   = fields.Float(string='Net Hours', compute='_compute_break_duration', aggregator=None)
+    break_duration = fields.Float(string='Pause (h)', compute='_compute_break_duration', aggregator=None)
+    worked_hours   = fields.Float(string='Heures nettes', compute='_compute_break_duration', aggregator=None)
 
     @staticmethod
     def _float_to_hhmm(value):
@@ -216,28 +216,28 @@ class AttendanceShiftConfig(models.Model):
             ]:
                 if not (0.0 <= val < 24.0):
                     raise ValidationError(
-                        f"'{fname}' must be between 00:00 and 23:59. "
-                        f"Got: {rec._float_to_hhmm(val)}"
+                        f"« {rec._fields[fname].string} » doit être entre 00:00 et 23:59. "
+                        f"Valeur : {rec._float_to_hhmm(val)}"
                     )
 
             duration = rec._shift_duration(rec.start_time, rec.end_time)
             if duration <= 0:
                 raise ValidationError(
-                    f"Shift duration must be greater than 0. "
-                    f"Start: {rec._float_to_hhmm(rec.start_time)}, "
-                    f"End: {rec._float_to_hhmm(rec.end_time)}"
+                    f"La durée du shift doit être supérieure à 0. "
+                    f"Début : {rec._float_to_hhmm(rec.start_time)}, "
+                    f"Fin : {rec._float_to_hhmm(rec.end_time)}"
                 )
             if duration > 24:
                 raise ValidationError(
-                    f"Shift duration cannot exceed 24 hours. "
-                    f"Got: {duration:.2f}h"
+                    f"La durée du shift ne peut pas dépasser 24 heures. "
+                    f"Valeur : {duration:.2f} h"
                 )
 
     _sql_constraints = [
         (
             'unique_dept_shift',
             'UNIQUE(department_type, shift_name)',
-            'A shift with this name already exists for that department type.',
+            'Un horaire portant ce nom existe déjà pour ce type de département.',
         )
     ]
 
