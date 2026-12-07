@@ -12,7 +12,7 @@
                     <field name="x_type_display" string="Type"/>
                 </xpath>
                 <xpath expr="//field[@name='duration_display']" position="replace">
-                    <field name="x_duration_display_plus2" string="Duration"/>
+                    <field name="x_duration_display_plus2" string="Durée"/>
                 </xpath>
             </field>
         </record>
@@ -114,12 +114,12 @@
             <field name="name">hr.leave.tree.approval.custom</field>
             <field name="model">hr.leave</field>
             <field name="arch" type="xml">
-                <list string="Manager Approval" multi_edit="1" create="false">
+                <list string="Approbation manager" multi_edit="1" create="false">
                     <field name="employee_id"/>
                     <field name="x_type_display" string="Type"/>
                     <field name="request_date_from"/>
                     <field name="request_date_to"/>
-                    <field name="duration_days_display" string="Duration"/>
+                    <field name="duration_days_display" string="Durée"/>
                     <field name="state" widget="badge"
                            decoration-info="state == 'unconfirmed'"
                            decoration-success="state == 'validate'"
@@ -137,12 +137,12 @@
             <field name="name">hr.leave.tree.approval.rh.custom</field>
             <field name="model">hr.leave</field>
             <field name="arch" type="xml">
-                <list string="Manager Approval (RH)" multi_edit="1" create="false">
+                <list string="Approbation manager (RH)" multi_edit="1" create="false">
                     <field name="employee_id"/>
                     <field name="x_type_display" string="Type"/>
                     <field name="request_date_from"/>
                     <field name="request_date_to"/>
-                    <field name="duration_days_display" string="Duration"/>
+                    <field name="duration_days_display" string="Durée"/>
                     <field name="state" widget="badge"
                            decoration-info="state == 'unconfirmed'"
                            decoration-success="state == 'validate'"
@@ -160,12 +160,12 @@
             <field name="name">hr.leave.tree.rh.validation.custom</field>
             <field name="model">hr.leave</field>
             <field name="arch" type="xml">
-                <list string="RH Validation" create="false">
+                <list string="Validation RH" create="false">
                     <field name="employee_id"/>
                     <field name="x_type_display" string="Type"/>
                     <field name="request_date_from"/>
                     <field name="request_date_to"/>
-                    <field name="duration_days_display" string="Duration"/>
+                    <field name="duration_days_display" string="Durée"/>
                     <field name="state" widget="badge"
                            decoration-warning="state == 'validate1'"
                            decoration-success="state == 'validate'"/>
@@ -182,12 +182,12 @@
             <field name="name">hr.leave.tree.validated.custom</field>
             <field name="model">hr.leave</field>
             <field name="arch" type="xml">
-                <list string="Validated Time Off" create="false" edit="false">
+                <list string="Congés validés" create="false" edit="false">
                     <field name="employee_id"/>
                     <field name="x_type_display" string="Type"/>
                     <field name="request_date_from"/>
                     <field name="request_date_to"/>
-                    <field name="duration_days_display" string="Duration"/>
+                    <field name="duration_days_display" string="Durée"/>
                     <field name="state" widget="badge" decoration-success="state == 'validate'"/>
                 </list>
             </field>
@@ -198,12 +198,12 @@
             <field name="name">hr.leave.tree.refused.custom</field>
             <field name="model">hr.leave</field>
             <field name="arch" type="xml">
-                <list string="Refused Time Off" create="false" edit="false">
+                <list string="Congés refusés" create="false" edit="false">
                     <field name="employee_id"/>
                     <field name="x_type_display" string="Type"/>
                     <field name="request_date_from"/>
                     <field name="request_date_to"/>
-                    <field name="duration_days_display" string="Duration"/>
+                    <field name="duration_days_display" string="Durée"/>
                     <field name="state" widget="badge" decoration-danger="state == 'refuse'"/>
                 </list>
             </field>
@@ -219,7 +219,7 @@
             subordinates of the current user in the org chart hierarchy.
         -->
         <record id="action_hr_leave_manager_approval_v2" model="ir.actions.act_window">
-            <field name="name">Manager Approval</field>
+            <field name="name">Approbation manager</field>
             <field name="res_model">hr.leave</field>
             <field name="view_mode">list,form,calendar</field>
             <field name="view_id" ref="hr_leave_view_tree_approval_custom"/>
@@ -233,7 +233,7 @@
             No org-chart filter: RH sees ALL employees' pending requests.
         -->
         <record id="action_hr_leave_manager_approval_rh_v2" model="ir.actions.act_window">
-            <field name="name">Manager Approval</field>
+            <field name="name">Approbation manager</field>
             <field name="res_model">hr.leave</field>
             <field name="view_mode">list,form,calendar</field>
             <field name="view_id" ref="hr_leave_view_tree_approval_rh_custom"/>
@@ -242,7 +242,7 @@
         </record>
 
         <record id="action_hr_leave_rh_validation_v2" model="ir.actions.act_window">
-            <field name="name">RH Validation</field>
+            <field name="name">Validation RH</field>
             <field name="res_model">hr.leave</field>
             <field name="view_mode">list,form,calendar</field>
             <field name="view_id" ref="hr_leave_view_tree_rh_validation_custom"/>
@@ -251,7 +251,7 @@
         </record>
 
         <record id="action_hr_leave_validated_v2" model="ir.actions.act_window">
-            <field name="name">Validated Time Off</field>
+            <field name="name">Congés validés</field>
             <field name="res_model">hr.leave</field>
             <field name="view_mode">list,form,calendar</field>
             <field name="view_id" ref="hr_leave_view_tree_validated_custom"/>
@@ -260,7 +260,7 @@
         </record>
 
         <record id="action_hr_leave_refused_v2" model="ir.actions.act_window">
-            <field name="name">Refused Time Off</field>
+            <field name="name">Congés refusés</field>
             <field name="res_model">hr.leave</field>
             <field name="view_mode">list,form,calendar</field>
             <field name="view_id" ref="hr_leave_view_tree_refused_custom"/>
@@ -273,36 +273,36 @@
              ================================================================ -->
 
         <!-- Root menu: visible to both Managers and RH -->
-        <menuitem id="menu_timeoff_approval_root_v2" name="Time Off Approval"
+        <menuitem id="menu_timeoff_approval_root_v2" name="Validation des congés"
             parent="hr_holidays.menu_hr_holidays_root"
             groups="holiday.group_holiday_admin,holiday.group_holiday_hr" sequence="3"/>
 
         <!-- Manager Approval — FOR MANAGERS: org-chart filtered -->
-        <menuitem id="menu_hr_leave_manager_approval_v2" name="Manager Approval"
+        <menuitem id="menu_hr_leave_manager_approval_v2" name="Approbation manager"
             parent="menu_timeoff_approval_root_v2"
             action="action_hr_leave_manager_approval_v2"
             groups="holiday.group_holiday_admin" sequence="10"/>
 
         <!-- Manager Approval — FOR RH: all employees, no filter -->
-        <menuitem id="menu_hr_leave_manager_approval_rh_v2" name="All Manager Approval"
+        <menuitem id="menu_hr_leave_manager_approval_rh_v2" name="Toutes les approbations manager"
             parent="menu_timeoff_approval_root_v2"
             action="action_hr_leave_manager_approval_rh_v2"
             groups="holiday.group_holiday_hr" sequence="11"/>
 
         <!-- RH Validation — RH only -->
-        <menuitem id="menu_hr_leave_rh_validation_v2" name="RH Validation"
+        <menuitem id="menu_hr_leave_rh_validation_v2" name="Validation RH"
             parent="menu_timeoff_approval_root_v2"
             action="action_hr_leave_rh_validation_v2"
             groups="holiday.group_holiday_hr" sequence="20"/>
 
         <!-- Validated Time Off — both -->
-        <menuitem id="menu_hr_leave_validated_v2" name="Validated Time Off"
+        <menuitem id="menu_hr_leave_validated_v2" name="Congés validés"
             parent="menu_timeoff_approval_root_v2"
             action="action_hr_leave_validated_v2"
             groups="holiday.group_holiday_hr,holiday.group_holiday_admin" sequence="30"/>
 
         <!-- Refused Time Off — both -->
-        <menuitem id="menu_hr_leave_refused_v2" name="Refused Time Off"
+        <menuitem id="menu_hr_leave_refused_v2" name="Congés refusés"
             parent="menu_timeoff_approval_root_v2"
             action="action_hr_leave_refused_v2"
             groups="holiday.group_holiday_hr,holiday.group_holiday_admin" sequence="40"/>

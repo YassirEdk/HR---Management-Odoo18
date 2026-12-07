@@ -37,8 +37,8 @@ class HrLeave(models.Model):
     x_date_fin   = fields.Date(string="Date fin",   copy=False)
 
     x_demie_journee_date = fields.Date(string="Date (demie journée)", copy=False)
-    x_time_from          = fields.Float(string="From (Hour)", copy=False, default=False)
-    x_time_to            = fields.Float(string="To (Hour)",   copy=False, default=False)
+    x_time_from          = fields.Float(string="De (heure)", copy=False, default=False)
+    x_time_to            = fields.Float(string="À (heure)",    copy=False, default=False)
 
     x_timeoff_category = fields.Selection(
         [("payee", "Payée"), ("impayee", "Impayée"), ("maladie", "Maladie"), ("autres", "Autres")],
@@ -100,7 +100,7 @@ class HrLeave(models.Model):
     x_deducted_days       = fields.Float(default=0.0,   copy=False, readonly=True)
 
     x_employee_confirmed = fields.Boolean(
-        string="Employee Confirmed", default=False, copy=False, readonly=True,
+        string="Confirmé par l'employé", default=False, copy=False, readonly=True,
     )
 
     x_public_holiday_info = fields.Char(
@@ -182,8 +182,8 @@ class HrLeave(models.Model):
         string="Type",
         compute="_compute_x_type_display",
         store=False,
-        help="Category label, refined with the special sub-type "
-             "(Décès / Mariage / Maternité) when the category is Autres.",
+        help="Libellé de la catégorie, précisé par le sous-type spécial "
+             "(Décès / Mariage / Maternité) quand la catégorie est Autres.",
     )
 
     @api.depends("x_timeoff_category", "x_conge_deces",
@@ -700,7 +700,7 @@ class HrLeave(models.Model):
     def _compute_x_ui_title(self):
         category_labels = dict(self._fields["x_timeoff_category"].selection)
         for rec in self:
-            emp = rec.employee_id.name or _("No Employee")
+            emp = rec.employee_id.name or _("Aucun employé")
             cat = category_labels.get(rec.x_timeoff_category, rec.x_timeoff_category or "")
             if rec.x_timeoff_category == "autres" and rec.x_conge_deces:
                 days = rec.DECES_QUOTA
@@ -1015,8 +1015,8 @@ class HrLeave(models.Model):
                     owner_user = rec.employee_id.user_id or rec.create_uid
                     if owner_user and owner_user.id != self.env.uid:
                         raise UserError(_(
-                            "You cannot edit a Time Off request that does not belong to you.\n"
-                            "Only the employee who created the request may modify it."
+                            "Vous ne pouvez pas modifier une demande de congé qui ne vous appartient pas.\n"
+                            "Seul l'employé qui a créé la demande peut la modifier."
                         ))
 
         if "x_deces_date_debut" in vals and vals.get("x_conge_deces") is not False:
@@ -1107,7 +1107,7 @@ class HrLeave(models.Model):
                 is_hr = self.env.user.has_group('holiday.group_holiday_hr')
                 # Allow reset when toggling off x_for_other_employee
                 if not is_hr and not rec.x_for_other_employee and not resetting_for_other:
-                    raise UserError(_("You cannot change the employee on a Time Off request."))
+                    raise UserError(_("Vous ne pouvez pas changer l'employé d'une demande de congé."))
             if not skip_state_validation:
                 if vals.get("state") in ("confirm", "validate1", "validate"):
                     if not rec.x_employee_confirmed and not self.env.context.get("from_employee_confirm"):
@@ -1172,7 +1172,7 @@ class HrLeave(models.Model):
             if rec.x_timeoff_category == "autres":
                 active = sum([bool(rec.x_conge_maternite), bool(rec.x_conge_deces), bool(rec.x_conge_mariage)])
                 if active > 1:
-                    raise UserError(_("You can only select one type of special leave at a time."))
+                    raise UserError(_("Vous ne pouvez sélectionner qu'un seul type de congé spécial à la fois."))
 
     @api.constrains(
         "x_plage_complete", "x_demie_journee", "x_demie_journee_date",
@@ -1211,15 +1211,15 @@ class HrLeave(models.Model):
             if not (rec.x_demie_journee and rec.x_timeoff_category in ("payee", "impayee", "autres")):
                 continue
             if not rec.x_demie_journee_date:
-                raise UserError(_("Please select a date for the half-day leave."))
+                raise UserError(_("Veuillez sélectionner une date pour la demi-journée."))
             if rec.x_time_from is False or rec.x_time_to is False:
-                raise UserError(_("Please specify the time range for the half-day leave."))
+                raise UserError(_("Veuillez préciser la plage horaire de la demi-journée."))
             if not (0 <= rec.x_time_from < 24):
-                raise UserError(_("Start time must be between 0:00 and 23:59."))
+                raise UserError(_("L'heure de début doit être comprise entre 0:00 et 23:59."))
             if not (0 <= rec.x_time_to < 24):
-                raise UserError(_("End time must be between 0:00 and 23:59."))
+                raise UserError(_("L'heure de fin doit être comprise entre 0:00 et 23:59."))
             if rec.x_time_from >= rec.x_time_to:
-                raise UserError(_("End time must be after start time."))
+                raise UserError(_("L'heure de fin doit être après l'heure de début."))
 
     @api.constrains("x_conge_maternite", "x_timeoff_category", "x_maternite_date_debut",
                     "x_mat_male_date_from", "x_mat_male_date_to")
@@ -1260,9 +1260,9 @@ class HrLeave(models.Model):
         from dateutil.relativedelta import relativedelta
         for rec in self:
             if not rec.employee_id:
-                raise UserError(_("Please select an employee."))
+                raise UserError(_("Veuillez sélectionner un employé."))
             if not rec.id:
-                raise UserError(_("Please save the request first."))
+                raise UserError(_("Veuillez d'abord enregistrer la demande."))
             if rec.x_employee_confirmed:
                 continue
 
@@ -1346,25 +1346,25 @@ class HrLeave(models.Model):
             else:
                 if not rec.x_plage_complete and not rec.x_demie_journee:
                     raise UserError(_(
-                        "Please check at least one option: "
-                        "'Ajouter une plage complète' or 'Ajouter une demie journée'."
+                        "Veuillez cocher au moins une option : "
+                        "« Ajouter une plage complète » ou « Ajouter une demie journée »."
                     ))
                 if rec.x_plage_complete:
                     if not rec.request_date_from or not rec.request_date_to:
-                        raise UserError(_("Please select the start and end dates."))
+                        raise UserError(_("Veuillez sélectionner les dates de début et de fin."))
                     dfrom = rec.request_date_from
                     dto   = rec.request_date_to
                     if hasattr(dfrom, "date"): dfrom = dfrom.date()
                     if hasattr(dto,   "date"): dto   = dto.date()
                     if dto < dfrom:
-                        raise UserError(_("End date must be after or equal to start date."))
+                        raise UserError(_("La date de fin doit être postérieure ou égale à la date de début."))
                 if rec.x_demie_journee and rec.x_timeoff_category in ("payee", "impayee", "autres"):
                     if not rec.x_demie_journee_date:
-                        raise UserError(_("Please select a date for the half-day leave."))
+                        raise UserError(_("Veuillez sélectionner une date pour la demi-journée."))
                     if rec.x_time_from is False or rec.x_time_to is False:
-                        raise UserError(_("Please specify the time range."))
+                        raise UserError(_("Veuillez préciser la plage horaire."))
                     if rec.x_time_from >= rec.x_time_to:
-                        raise UserError(_("End time must be after start time."))
+                        raise UserError(_("L'heure de fin doit être après l'heure de début."))
                 if rec.x_plage_complete and rec.x_demie_journee and rec.x_demie_journee_date:
                     dfrom = rec.request_date_from
                     dto   = rec.request_date_to
@@ -1383,7 +1383,7 @@ class HrLeave(models.Model):
             owner_user = rec.employee_id.user_id or rec.create_uid
             is_hr = self.env.user.has_group('holiday.group_holiday_hr')
             if not is_hr and owner_user and owner_user != self.env.user:
-                raise UserError(_("You can only confirm your own time off request."))
+                raise UserError(_("Vous ne pouvez confirmer que votre propre demande de congé."))
 
             rec._handle_balance_adjustments()
             rec._mark_employee_confirmed()
@@ -1428,7 +1428,7 @@ class HrLeave(models.Model):
             else:
                 total_days = self.x_maternite_total_days
         if total_days <= 0:
-            raise UserError(_("Duration is invalid (0 days)."))
+            raise UserError(_("Durée invalide (0 jour)."))
         free_portion  = min(total_days, free_remaining)
         solde_portion = max(0.0, total_days - free_remaining)
         if solde_portion > 0:
@@ -1507,11 +1507,11 @@ class HrLeave(models.Model):
         self.ensure_one()
         days = self.x_days_plus2 or 0.0
         if days <= 0:
-            raise UserError(_("Duration is invalid (0 days)."))
+            raise UserError(_("Durée invalide (0 jour)."))
         balance = self.employee_id.solde_conge or 0.0
         if days > balance:
             raise UserError(_(
-                "Not enough balance.\nBalance: %s days\nRequested: %s days"
+                "Solde insuffisant.\nSolde : %s jours\nDemandé : %s jours"
             ) % (balance, days))
         self.employee_id.sudo().with_context(allow_solde_conge_update=True).write(
             {"solde_conge": balance - days}
@@ -1544,12 +1544,12 @@ class HrLeave(models.Model):
 
     def action_hr_validate_for_other(self):
         if not self.env.user.has_group('holiday.group_holiday_hr'):
-            raise UserError(_("Only HR users can perform this action."))
+            raise UserError(_("Seuls les utilisateurs RH peuvent effectuer cette action."))
         for rec in self:
             if not rec.x_for_other_employee:
                 raise UserError(_(
-                    "This action is only available for leaves created "
-                    "on behalf of another employee."
+                    "Cette action n'est disponible que pour les congés créés "
+                    "pour le compte d'un autre employé."
                 ))
             if not rec.date_from or not rec.date_to:
                 raise UserError(_(
@@ -1586,7 +1586,7 @@ class HrLeave(models.Model):
                     "x_deces_days_stored": 0.0,
                     "x_mariage_days_stored": 0.0,
                 })
-                rec.message_post(body=_("Time Off request refused"))
+                rec.message_post(body=_("Demande de congé refusée"))
                 return True
         for rec in self:
             rec.sudo().with_context(**ctx).write({
@@ -1624,7 +1624,7 @@ class HrLeave(models.Model):
                     "x_deces_days_stored": 0.0,
                     "x_mariage_days_stored": 0.0,
                 })
-                rec.message_post(body=_("Time Off request reset to draft"))
+                rec.message_post(body=_("Demande de congé remise en brouillon"))
         self.env.invalidate_all()
         return True
 
@@ -1632,7 +1632,7 @@ class HrLeave(models.Model):
         for rec in self:
             if rec.state == "unconfirmed":
                 rec.sudo().write({"state": "validate1"})
-                rec.message_post(body=_("Time Off approved by Manager"))
+                rec.message_post(body=_("Congé approuvé par le manager"))
                 return True
         return super().action_approve(check_state=check_state)
 
@@ -1728,9 +1728,9 @@ class HrLeave(models.Model):
         if "state" not in res or not res["state"].get("selection"):
             return res
         rename = {
-            "confirm":     _("Unconfirmed"),
-            "unconfirmed": _("To Approve"),
-            "validate1":   _("Manager Approve"),
+            "confirm":     _("Non confirmé"),
+            "unconfirmed": _("À approuver"),
+            "validate1":   _("Approuvé par le manager"),
             "validate":    _("Valide"),
         }
         desired_order = ["confirm", "unconfirmed", "validate1", "validate"]

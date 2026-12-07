@@ -2,7 +2,7 @@
 <odoo>
     <!-- Daily cron: période d'essai warnings -->
     <record id="ir_cron_check_periode_essai" model="ir.cron">
-        <field name="name">Check Période d'Essai Warnings</field>
+        <field name="name">Vérification des alertes de période d'essai</field>
         <field name="model_id" ref="model_hr_employee"/>
         <field name="state">code</field>
         <field name="code">model._cron_check_periode_essai()</field>

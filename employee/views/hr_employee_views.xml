@@ -38,7 +38,7 @@
             </xpath>
 
             <xpath expr="//notebook" position="inside">
-                <page string="HR" name="hr_info" groups="employee.group_employee_hr,employee.group_employee_manager,base.group_system">
+                <page string="RH" name="hr_info" groups="employee.group_employee_hr,employee.group_employee_manager,base.group_system">
                     <group string="Informations RH">
 
                         <group>

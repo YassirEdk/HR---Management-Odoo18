@@ -7,30 +7,43 @@ from odoo import models, fields, api
 DEFAULT_DEPARTMENT_TYPES = [
     ('siege',     'Siège'),
     ('agence',    'Agence'),
-    ('warehouse', 'Warehouse'),
+    ('warehouse', 'Entrepôt'),
     ('aeroport',  'Aéroport'),
 ]
 
 
 class HrDepartmentType(models.Model):
     _name        = 'hr.department.type'
-    _description = 'Department Type'
+    _description = 'Type de département'
     _order       = 'sequence, name'
 
-    name     = fields.Char(string='Name', required=True, translate=True)
+    name     = fields.Char(string='Nom', required=True, translate=True)
     code     = fields.Char(
         string='Code',
         required=True,
-        help='Technical value stored on employees / shifts / attendance. '
-             'Use lowercase, no spaces (e.g. "siege"). Changing it after '
-             'records exist will orphan those records.',
+        help='Valeur technique enregistrée sur les employés, horaires et présences. '
+             'En minuscules, sans espaces (ex. « siege »). La modifier quand des '
+             'enregistrements existent les rendrait orphelins.',
     )
     sequence = fields.Integer(default=10)
     active   = fields.Boolean(default=True)
 
     _sql_constraints = [
-        ('code_uniq', 'UNIQUE(code)', 'Department type code must be unique.'),
+        ('code_uniq', 'UNIQUE(code)', 'Le code du type de département doit être unique.'),
     ]
+
+    def init(self):
+        # One-time rename of the seeded "Warehouse" type to French. The seed
+        # data is noupdate, so an upgrade would not change it; a name already
+        # edited by the user is left alone.
+        self.env.cr.execute(
+            """
+            UPDATE hr_department_type
+               SET name = jsonb_build_object('en_US', 'Entrepôt')
+             WHERE code = 'warehouse'
+               AND name->>'en_US' = 'Warehouse'
+            """
+        )
 
     # ── Invalidate caches when the catalog changes ───────────────────────────
     # department_type is a dynamic (function) Selection; clearing the registry

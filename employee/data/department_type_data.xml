@@ -13,7 +13,7 @@
             <field name="sequence">20</field>
         </record>
         <record id="dept_type_warehouse" model="hr.department.type">
-            <field name="name">Warehouse</field>
+            <field name="name">Entrepôt</field>
             <field name="code">warehouse</field>
             <field name="sequence">30</field>
         </record>

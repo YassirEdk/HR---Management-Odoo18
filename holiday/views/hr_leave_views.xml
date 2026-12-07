@@ -9,13 +9,13 @@
             <!-- Add footer after the sheet -->
             <xpath expr="//sheet" position="after">
                 <footer>
-                    <button string="Confirm"
+                    <button string="Confirmer"
                             name="action_confirm_employee"
                             type="object"
                             class="btn-primary"
                             invisible="x_employee_confirmed == True or state != 'confirm' or x_is_owner == False or (x_less_than_6_months == True and x_for_other_employee == False)"
-                            help="Confirm your time off request"/>
-                    <button string="Discard"
+                            help="Confirmer votre demande de congé"/>
+                    <button string="Annuler"
                             class="btn-secondary"
                             special="cancel"/>
                 </footer>

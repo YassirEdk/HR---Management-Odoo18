@@ -84,7 +84,7 @@
                       </div>
                     </t>
                     <t t-else="">
-                      <span>No reason</span>
+                      <span>Aucun motif</span>
                     </t>
                   </div>
 

@@ -11,9 +11,9 @@ class HrLeaveType(models.Model):
             ("maladie", "Maladie"),
             ("autres", "Autres"),
         ],
-        string="Catégorie (Mapping)",
+        string="Catégorie (correspondance)",
         required=True,
         default="payee",
         copy=False,
-        help="Catégorie used to map hr.leave.x_timeoff_category to the correct Leave Type.",
+        help="Catégorie utilisée pour associer la catégorie de la demande de congé au bon type de congé.",
     )

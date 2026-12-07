@@ -24,16 +24,16 @@ class HrEmployee(models.Model):
 
     department_type = fields.Selection(
         selection=lambda self: self.env['hr.department.type'].get_selection(),
-        string="Department Type",
+        string="Type de département",
         default='siege',
     )
 
     shift_type = fields.Selection(
         selection=[
-            ('day',   'Day Shift'),
-            ('night', 'Night Shift'),
+            ('day',   'Équipe de jour'),
+            ('night', 'Équipe de nuit'),
         ],
-        string="Shift",
+        string="Équipe",
     )
 
     type_employee = fields.Selection(
@@ -198,7 +198,7 @@ class HrEmployee(models.Model):
                 and not self.env.context.get('allow_solde_conge_update') \
                 and not self.env.su \
                 and not self._can_edit_solde_conge():
-            raise AccessError(_("You are not allowed to modify Solde congé."))
+            raise AccessError(_("Vous n'êtes pas autorisé à modifier le Solde congé."))
         return super().write(vals)
 
     # ── Cron: monthly solde congé increment ───────────────────────────────────
